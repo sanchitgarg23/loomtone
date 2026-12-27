@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loomtone</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f7b900'/><path d='M0 4h16M0 12h16' stroke='%23c2183c' stroke-width='3'/><path d='M4 0v16M12 0v16' stroke='%23262a8c' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Loomtone</h1>
+    <div class="row" id="modes">
+      <button type="button" id="mode-song" aria-pressed="true">Song</button>
+      <button type="button" id="mode-podcast" aria-pressed="false">Podcast</button>
+    </div>
+  </div>
+  <form id="ask">
+    <label for="prompt">Describe a track</label>
+    <textarea id="prompt" rows="2" maxlength="1000" placeholder="Slow rainy lofi in D minor, no bass"></textarea>
+    <div class="row">
+      <label class="inline" for="length">Length
+        <select id="length"><option value="20">20 sec</option><option value="45" selected>45 sec</option><option value="90">1 min 30</option><option value="150">2 min 30</option></select>
+      </label>
+      <label class="inline" id="ai-wrap" for="use-ai" hidden><input type="checkbox" id="use-ai" checked> Arrange with AI</label>
+      <button class="primary" id="weave">Weave track</button>
+      <button type="button" id="cloud" hidden>Cloud render</button>
+    </div>
+    <div class="row" id="ideas" aria-label="Example descriptions"></div>
+  </form>
+  <form id="read" hidden>
+    <label for="source">Paste a blog link, or the article itself</label>
+    <textarea id="source" rows="2" maxlength="200000" placeholder="https://example.com/my-post"></textarea>
+    <div class="row">
+      <label class="inline" for="ep-length">Length
+        <select id="ep-length"><option value="short">About 2 min</option><option value="medium">About 5 min</option><option value="long">About 12 min</option></select>
+      </label>
+      <label class="inline" id="ep-ai-wrap" for="ep-ai" hidden><input type="checkbox" id="ep-ai" checked> Write with AI</label>
+      <button class="primary" id="draft">Write script</button>
+    </div>
+  </form>
+</header>
+
+<main>
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <form id="desk" hidden>
+    <div class="title"><input id="ep-title" aria-label="Episode title" maxlength="80" required></div>
+    <p class="hint">Edit anything before you record. <output id="ep-size"></output></p>
+    <ol id="lines"></ol>
+    <button type="button" id="add-line">Add a line</button>
+    <div class="grid">
+      <label for="voice-a">Presenter A<select id="voice-a"></select></label>
+      <label for="voice-b">Presenter B<select id="voice-b"></select></label>
+      <label for="ep-style">Music<select id="ep-style"></select></label>
+      <label class="inline" for="ep-bed"><input type="checkbox" id="ep-bed" checked> Quiet music under the voices</label>
+      <button class="primary" id="record">Record episode</button>
+    </div>
+  </form>
+
+  <section id="empty">
+    <h2>Four threads, one track</h2>
+    <p>Melody, chords, bass and drums run left to right, and each section decides which ones play. Describe a track above and its notes appear here.</p>
+  </section>
+
+  <section id="studio" hidden>
+    <div class="title">
+      <input id="title" aria-label="Track title" maxlength="80">
+      <button type="button" id="star" aria-pressed="false">Star</button>
+    </div>
+    <div class="transport">
+      <button type="button" class="primary" id="play">Play</button>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in track">
+      <output id="clock">0:00 / 0:00</output>
+    </div>
+    <audio id="audio" preload="auto"></audio>
+
+    <div class="scroll" id="loom-wrap"><div id="loom"></div></div>
+
+    <ol id="transcript" hidden></ol>
+
+    <form id="settings" class="grid">
+      <label for="style">Style<select id="style"></select></label>
+      <label for="key">Key<select id="key"></select></label>
+      <label for="mode">Scale<select id="mode"><option>major</option><option>minor</option><option>dorian</option><option>lydian</option></select></label>
+      <label for="bpm">Tempo<input type="number" id="bpm" min="50" max="180" required></label>
+      <button class="primary" id="apply" disabled>Apply changes</button>
+    </form>
+
+    <p class="downloads"><span>Download</span> <a id="dl-audio">Audio</a> <a id="dl-midi">MIDI</a> <a id="dl-stems">Separate parts</a> <button type="button" id="re-edit" hidden>Edit script</button></p>
+  </section>
+</main>
+
+<section id="shelf">
+  <h2>Your library</h2>
+  <ul id="tracks"></ul>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

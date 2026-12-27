@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "loomtone",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-m", "loomtone"],
+      "port": 8765
+    }
+  ]
+}
